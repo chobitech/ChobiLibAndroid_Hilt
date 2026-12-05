@@ -123,7 +123,7 @@ fun <T> Flow<T>.toStateFlow(
 fun <S, T> Flow<T>.toMappedStateFlow(
     scope: CoroutineScope,
     initVal: S,
-    mapper: ((T) -> S),
+    mapper: suspend ((T) -> S),
     stopTimeoutMs: Long = 5000
 ): StateFlow<S> {
     val flow = this.map(mapper).distinctUntilChanged()
@@ -144,7 +144,7 @@ fun <T> ViewModel.createStateFlow(flow: Flow<T>, initVal: T, stopTimeoutMs: Long
 fun <S, T> ViewModel.createMappedStateFlow(
     flow: Flow<T>,
     initVal: S,
-    mapper: (T) -> S,
+    mapper: suspend (T) -> S,
     stopTimeoutMs: Long = 5000
 ) = flow.toMappedStateFlow(this.viewModelScope, initVal, mapper, stopTimeoutMs)
 
