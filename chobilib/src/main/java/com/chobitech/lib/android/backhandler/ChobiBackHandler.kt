@@ -16,7 +16,7 @@ fun ChobiBackHandler(
     enabled: Boolean = true,
     exitTimeoutMs: Long = 2000,
     onShowMessage: (suspend (message: String) -> Unit)? = null,
-    onBackPressedWhenDisabled: (() -> Unit)? = null,
+    onBackPressedWhenDisabled: (suspend () -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -44,7 +44,9 @@ fun ChobiBackHandler(
                 }
             }
         } else {
-            onBackPressedWhenDisabled?.invoke()
+            scope.launch {
+                onBackPressedWhenDisabled?.invoke()
+            }
         }
     }
 
