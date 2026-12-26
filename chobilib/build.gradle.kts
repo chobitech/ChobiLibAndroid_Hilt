@@ -37,7 +37,7 @@ android {
 }
 
 
-version = "0.3.37"
+version = "0.3.38"
 
 publishing {
     publications {
@@ -66,6 +66,7 @@ publishing {
 
 dependencies {
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
     testImplementation(libs.junit)
