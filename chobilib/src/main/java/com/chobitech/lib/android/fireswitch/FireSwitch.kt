@@ -1,8 +1,11 @@
 package com.chobitech.lib.android.fireswitch
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.collect
 import java.util.UUID
 
 class FireSwitch {
@@ -17,5 +20,15 @@ class FireSwitch {
 
     fun fire() {
         _switch.tryEmit(Unit)
+    }
+
+
+    @Composable
+    fun OnFired(process: suspend () -> Unit) {
+        LaunchedEffect(Unit) {
+            fired.collect {
+                process()
+            }
+        }
     }
 }

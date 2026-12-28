@@ -37,7 +37,7 @@ android {
 }
 
 
-version = "0.3.39"
+version = "0.3.40"
 
 publishing {
     publications {
