@@ -22,7 +22,9 @@ fun WithLifecycleEvent(
         val listener = LifecycleEventObserver { source, event ->
             currentOnLifecycleChanged(source, event)
         }
+
         lifecycleOwner.lifecycle.addObserver(listener)
+
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(listener)
         }

@@ -16,8 +16,7 @@ private val permissionCheckActivityResultContracts = {
 }
 
 @Composable
-fun rememberFireSwitchForPermissionCheck(
-    outerFireSwitch: FireSwitch? = null,
+fun rememberPermissionCheckFireSwitch(
     permissions: Array<String>,
     onResult: (context: Context, results: Map<String, PermissionCheckResult>) -> Unit
 ): FireSwitch {
@@ -48,8 +47,7 @@ fun rememberFireSwitchForPermissionCheck(
             }
         }
 
-    return rememberFireSwitchForActivityResultLauncher(
-        outerFireSwitch = outerFireSwitch,
+    return rememberActivityResultFireSwitch(
         argsGetter = argsGetter,
         contractGenerator = permissionCheckActivityResultContracts,
         onResult = onActivityResult

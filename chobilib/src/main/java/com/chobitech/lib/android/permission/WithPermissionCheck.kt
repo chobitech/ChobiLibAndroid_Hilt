@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.chobitech.lib.android.fireswitch.FireSwitch
-import com.chobitech.lib.android.composable.rememberFireSwitchForPermissionCheck
+import com.chobitech.lib.android.composable.rememberPermissionCheckFireSwitch
 
 
 @Composable
@@ -18,7 +18,7 @@ fun WithPermissionCheck(
         fireSwitch ?: FireSwitch()
     }
 
-    val launchFireSwitch = rememberFireSwitchForPermissionCheck(
+    val launchFireSwitch = rememberPermissionCheckFireSwitch(
         outerFireSwitch = currentFireSwitch,
         permissions = permissions,
         onResult = onResult
